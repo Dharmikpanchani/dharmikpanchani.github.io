@@ -58,8 +58,9 @@
   padding: 0;
 }
 
+/* smooth scrolling is handled by Lenis (SmoothScroll.jsx) */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -176,47 +177,30 @@ img {
    ============================================= */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  translate: 0 28px;
+  filter: blur(5px);
+  transition:
+    opacity 0.85s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.85s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.85s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .reveal.revealed {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
+  filter: none;
 }
 
-/* Staggered project cards */
-.projects-grid .project-card {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.45s ease, transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.projects-grid.revealed .project-card:nth-child(1) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0s;
-}
-.projects-grid.revealed .project-card:nth-child(2) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.12s;
-}
-.projects-grid.revealed .project-card:nth-child(3) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.24s;
-}
-.projects-grid.revealed .project-card:nth-child(4) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.36s;
-}
-.projects-grid.revealed .project-card:nth-child(5) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.48s;
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
 }
 
 /* =============================================

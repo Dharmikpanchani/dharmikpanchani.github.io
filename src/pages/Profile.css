@@ -164,7 +164,31 @@
   height: 100%;
   background: var(--accent-gradient);
   border-radius: 4px;
-  transition: width 1s ease-in-out;
+  transform-origin: left center;
+  scale: 0 1;
+  transition: scale 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* bars fill up once the skills card scrolls into view */
+.revealed .skill-bar-fill,
+.sr-in .skill-bar-fill,
+.skill-bar-item.sr-in .skill-bar-fill {
+  scale: 1 1;
+}
+
+.skill-bar-item:nth-child(2) .skill-bar-fill { transition-delay: 0.08s; }
+.skill-bar-item:nth-child(3) .skill-bar-fill { transition-delay: 0.16s; }
+.skill-bar-item:nth-child(4) .skill-bar-fill { transition-delay: 0.24s; }
+.skill-bar-item:nth-child(5) .skill-bar-fill { transition-delay: 0.32s; }
+.skill-bar-item:nth-child(6) .skill-bar-fill { transition-delay: 0.4s; }
+.skill-bar-item:nth-child(7) .skill-bar-fill { transition-delay: 0.48s; }
+.skill-bar-item:nth-child(8) .skill-bar-fill { transition-delay: 0.56s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-bar-fill {
+    scale: 1 1;
+    transition: none;
+  }
 }
 
 /* Tech Grid */

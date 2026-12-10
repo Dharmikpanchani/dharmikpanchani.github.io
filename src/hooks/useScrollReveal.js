@@ -9,6 +9,11 @@ export function useScrollReveal(options = {}) {
 
     const revealEl = () => el.classList.add('revealed')
 
+    if (!('IntersectionObserver' in window)) {
+      revealEl()
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -26,9 +31,10 @@ export function useScrollReveal(options = {}) {
       observer.observe(el)
     })
 
-    // Safety fallback: force reveal after 900ms in case
-    // IntersectionObserver doesn't fire (e.g. fast refresh, hidden tab)
-    const fallbackId = setTimeout(revealEl, 900)
+    // Only fall back to "show immediately" when IntersectionObserver is
+    // unavailable — a timed fallback would reveal off-screen sections
+    // before the user ever scrolls to them.
+    const fallbackId = 'IntersectionObserver' in window ? 0 : setTimeout(revealEl, 0)
 
     return () => {
       cancelAnimationFrame(frameId)
