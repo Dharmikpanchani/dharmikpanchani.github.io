@@ -4,7 +4,7 @@ import resumePDF from '../assets/pdf/dharmik-panchani-resume.pdf'
 
 const skillCategories = {
   Frontend: ['React.js', 'Next.js', 'React Native', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Redux Toolkit', 'Context API'],
-  'Backend & APIs': ['Node.js', 'Express.js', 'MongoDB', 'Redis & BullMQ', 'Socket.IO', 'Python (FastAPI)', 'RESTful APIs', 'JWT Auth', 'Firebase'],
+  'Backend & APIs': ['Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM', 'MongoDB', 'Redis & BullMQ', 'Socket.IO', 'Python (FastAPI)', 'RESTful APIs', 'JWT Auth', 'Firebase'],
   'UI & Styling': ['Material UI (MUI)', 'Tailwind CSS', 'Bootstrap', 'Responsive Web Design'],
   'Tools & Architecture': ['Git & GitHub', 'Vite', 'Postman', 'Keycloak (OAuth2/OIDC)', 'Formik / Yup'],
 }
@@ -114,29 +114,54 @@ const experience = [
   },
 ]
 
-const foundedProject = {
-  name: 'VidyaSetu – Multi-Tenant School OS (SaaS ERP)',
-  url: 'https://vidyasetudemo.in/',
-  role: 'Founder & Principal Full-Stack Architect',
-  technologies: [
-    'Node.js',
-    'MongoDB (Multi-Tenant)',
-    'Redis & BullMQ',
-    'React.js & Next.js',
-    'React Native',
-    'TypeScript',
-    'Socket.IO',
-    'Python (FastAPI & InsightFace)',
-  ],
-  description:
-    'Conceived, planned, funded, and architected VidyaSetu — an end-to-end 6-service multi-tenant School OS platform spanning Developer & School Admin Panels, a Teacher/Student/Parent Portal, an Offline-First Mobile App, and Edge CCTV & Face Recognition services.',
-  contributions: [
-    'Architected isolated per-school MongoDB tenant databases, RBAC permissions, Redis caching, BullMQ async workers, and Razorpay subscription & fee billing',
-    'Built full-stack web portals (React 19 + Vite Admin & Next.js 16 subdomain Portal) and an offline-first React Native mobile app with SQLite sync',
-    'Engineered a multi-provider AI Copilot (OpenAI, Gemini, Claude) and Python FastAPI services for RTSP-to-HLS CCTV streaming, anti-spoofing liveness, and face attendance',
-    'Delivered trilingual support (English, Hindi, Gujarati), automated parent notifications (FCM, WhatsApp, SMS, Email), and complete academic/finance ERP modules',
-  ],
-}
+const featuredProjects = [
+  {
+    name: 'VidyaSetu – Multi-Tenant School OS (SaaS ERP)',
+    url: 'https://vidyasetudemo.in/',
+    role: 'System Architect & Backend Developer',
+    technologies: [
+      'Node.js',
+      'MongoDB (Multi-Tenant)',
+      'Redis & BullMQ',
+      'React.js & Next.js',
+      'React Native',
+      'TypeScript',
+      'Socket.IO',
+      'Python (FastAPI & InsightFace)',
+    ],
+    description:
+      'Designed the system architecture and backend for VidyaSetu — a multi-tenant School OS platform spanning Developer & School Admin Panels, a Teacher/Student/Parent Portal, an Offline-First Mobile App, and Edge CCTV & Face Recognition services.',
+    contributions: [
+      'Architected isolated per-school MongoDB tenant databases, RBAC permissions, Redis caching, BullMQ async workers, and Razorpay subscription & fee billing',
+      'Developed backend APIs and core services supporting web portals (React 19 + Vite Admin, Next.js 16 subdomain Portal) and an offline-first React Native mobile app with SQLite sync',
+      'Integrated a multi-provider AI Copilot (OpenAI, Gemini, Claude) and Python FastAPI services for RTSP-to-HLS CCTV streaming, anti-spoofing liveness, and face attendance',
+      'Implemented trilingual support (English, Hindi, Gujarati), automated parent notifications (FCM, WhatsApp, SMS, Email), and core academic/finance ERP modules',
+    ],
+  },
+  {
+    name: 'Oelvora – Skincare E-Commerce Platform',
+    url: 'https://oelvora.com/',
+    role: 'System Architect & Full-Stack Developer',
+    technologies: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'Node.js & Express 5',
+      'PostgreSQL & Prisma',
+      'Redis & BullMQ',
+      'Material UI',
+      'Redux Toolkit',
+    ],
+    description:
+      'Designed and built Oelvora (oelvora.com) — a full-stack skincare e-commerce platform combining a customer storefront and an /admin management panel in a single Next.js 16 app backed by an Express 5 + PostgreSQL/Prisma API.',
+    contributions: [
+      'Architected the PostgreSQL + Prisma relational schema for products, SKU variants, atomic stock reservations, carts, orders, payments, shipments, coupons, reviews, and audit logs',
+      'Built Express 5 + TypeScript REST APIs with Redis HMAC OTP auth, BullMQ email workers, JWT & Google OAuth, Razorpay payment/webhook verification, and Swagger/OpenAPI docs',
+      'Developed storefront & admin modules using Next.js 16, Material UI, Redux Toolkit, and Formik/Yup with Sharp WebP image optimization and Redis-backed rate limiting',
+      'Implemented dynamic per-product & page SEO metadata, JSON-LD structured data, automatic 301 slug redirects, sitemap generation, and on-demand ISR revalidation',
+    ],
+  },
+]
 
 function Resume() {
   const leftRef = useScrollReveal()
@@ -411,7 +436,7 @@ function Resume() {
               </div>
             </div>
 
-            {/* Founded Product */}
+            {/* Featured Projects */}
             <div className="resume-block card">
               <h2 className="resume-block-title">
                 <span className="block-icon">
@@ -420,45 +445,47 @@ function Resume() {
                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                   </svg>
                 </span>
-                Founded Product
+                Featured Projects
               </h2>
-              <div className="exp-project-card exp-project-card--standalone">
-                <div className="exp-project-header">
-                  <span className="exp-project-name">{foundedProject.name}</span>
-                  {foundedProject.url && (
-                    <a
-                      href={foundedProject.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="exp-project-link"
-                    >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                      Visit
-                    </a>
-                  )}
-                </div>
-                {foundedProject.role && (
-                  <span className="project-role-badge">{foundedProject.role}</span>
-                )}
-                <p className="exp-project-desc" style={{ marginTop: '8px' }}>{foundedProject.description}</p>
-                {foundedProject.technologies && foundedProject.technologies.length > 0 && (
-                  <div className="exp-project-tech">
-                    {foundedProject.technologies.map((tech) => (
-                      <span key={tech} className="resume-skill-tag resume-skill-tag--tech">{tech}</span>
-                    ))}
+              {featuredProjects.map((project) => (
+                <div key={project.name} className="exp-project-card exp-project-card--standalone">
+                  <div className="exp-project-header">
+                    <span className="exp-project-name">{project.name}</span>
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="exp-project-link"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                        Visit
+                      </a>
+                    )}
                   </div>
-                )}
-                <p className="timeline-sub-label" style={{ marginTop: '10px' }}>Key Contributions</p>
-                <ul className="timeline-points">
-                  {foundedProject.contributions.map((c, i) => (
-                    <li key={i}>{c}</li>
-                  ))}
-                </ul>
-              </div>
+                  {project.role && (
+                    <span className="project-role-badge">{project.role}</span>
+                  )}
+                  <p className="exp-project-desc" style={{ marginTop: '8px' }}>{project.description}</p>
+                  {project.technologies && project.technologies.length > 0 && (
+                    <div className="exp-project-tech">
+                      {project.technologies.map((tech) => (
+                        <span key={tech} className="resume-skill-tag resume-skill-tag--tech">{tech}</span>
+                      ))}
+                    </div>
+                  )}
+                  <p className="timeline-sub-label" style={{ marginTop: '10px' }}>Key Contributions</p>
+                  <ul className="timeline-points">
+                    {project.contributions.map((c, i) => (
+                      <li key={i}>{c}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             {/* Education */}

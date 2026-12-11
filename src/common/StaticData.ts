@@ -152,6 +152,20 @@ export const techItems = [
         color: "#009688",
         logo: "https://cdn.simpleicons.org/fastapi/009688",
         doc: "https://fastapi.tiangolo.com/"
+    },
+    {
+        name: "PostgreSQL",
+        symbol: "PG",
+        color: "#4169E1",
+        logo: "https://cdn.simpleicons.org/postgresql/4169E1",
+        doc: "https://www.postgresql.org/docs/"
+    },
+    {
+        name: "Prisma",
+        symbol: "PR",
+        color: "#2D3748",
+        logo: "https://cdn.simpleicons.org/prisma/2D3748",
+        doc: "https://www.prisma.io/docs"
     }
 ];
 
@@ -159,7 +173,7 @@ export const projects = [
     {
         name: 'VidyaSetu – Multi-Tenant School OS (SaaS ERP)',
         url: 'https://vidyasetudemo.in/',
-        role: 'Founder & Principal Full-Stack Architect',
+        role: 'System Architect & Backend Developer',
         technologies: [
             'Next.js',
             'React.js',
@@ -173,16 +187,45 @@ export const projects = [
             'TypeScript'
         ],
         points: [
-            'Conceived, planned, funded, and architected a 6-app multi-tenant School OS ecosystem covering Developer & School Admin Panels (React/Vite), Teacher/Student/Parent Portal (Next.js 16), Offline-First Mobile App (React Native), and Python Edge CCTV/Face services.',
+            'Designed the system architecture and backend for a 6-app multi-tenant School OS ecosystem covering Developer & School Admin Panels (React/Vite), Teacher/Student/Parent Portal (Next.js 16), Offline-First Mobile App (React Native), and Python Edge CCTV/Face services.',
             'Engineered isolated per-school MongoDB tenant databases, Redis caching, BullMQ background workers/crons, Socket.IO real-time updates, and Razorpay subscription & fee billing.',
-            'Built a multi-provider AI Copilot (OpenAI, Gemini, Claude) alongside Python FastAPI + InsightFace biometric liveness/attendance and FFmpeg RTSP-to-HLS live CCTV streaming.',
-            'Implemented trilingual localization (English, Hindi, Gujarati), granular RBAC permissions, and enterprise security (JWT rotation, Helmet, Turnstile, audit logs).'
+            'Integrated a multi-provider AI Copilot (OpenAI, Gemini, Claude) alongside Python FastAPI + InsightFace biometric liveness/attendance and FFmpeg RTSP-to-HLS live CCTV streaming.',
+            'Implemented trilingual localization (English, Hindi, Gujarati), granular RBAC permissions, and backend security (JWT rotation, Helmet, Turnstile, audit logs).'
         ],
         features: [
             'Multi-tenant subdomain portals for School Admins, Teachers, Students, and Parents with dual-role switching.',
             '365-day academic & operations suite: Admissions, Fees/Challan/Tally export, Exams, Report Cards, Timetable, HR/Payroll, Library, Hostel, Inventory & Transport tracking.',
             'AI-powered CCTV face attendance & QR/Face Kiosk workflows with automated parent alerts (FCM, WhatsApp, SMS, Email).',
             'Offline-first React Native mobile app with SQLite sync engine and dynamic school theme branding.'
+        ],
+    },
+    {
+        name: 'Oelvora – Skincare E-Commerce Platform',
+        url: 'https://oelvora.com/',
+        role: 'System Architect & Full-Stack Developer',
+        technologies: [
+            'Next.js',
+            'React.js',
+            'TypeScript',
+            'Node.js',
+            'Express.js',
+            'PostgreSQL',
+            'Prisma',
+            'Redis & BullMQ',
+            'Material UI',
+            'Redux Toolkit'
+        ],
+        points: [
+            'Designed and developed a single-company skincare e-commerce platform (https://oelvora.com/) combining a public Next.js 16 storefront and a protected /admin management panel in one unified codebase.',
+            'Architected the PostgreSQL + Prisma relational schema covering products, variants/SKUs, atomic stock reservations, carts, wishlists, orders, payments, shipments, coupons, and audit logs.',
+            'Built an Express 5 + TypeScript REST API with Redis HMAC OTP authentication, BullMQ email workers, JWT + Google OAuth, Razorpay payment & webhook verification, and Swagger/OpenAPI docs.',
+            'Implemented Sharp WebP image optimization, per-product & per-page SEO metadata, JSON-LD structured data, automatic 301 slug redirects, and on-demand ISR revalidation.'
+        ],
+        features: [
+            'Full customer storefront with product catalog, variant selection, favorites, checkout, order tracking, and account address book.',
+            'Comprehensive /admin panel for managing products, categories, orders, coupons, customers, transactions, reviews, hero slides, story reels, announcements, newsletter, and CMS pages.',
+            'Atomic inventory reservation and movement tracking to prevent overselling during concurrent checkouts.',
+            'Enterprise backend security with Helmet, Redis-backed rate limiting, Joi/Yup dual-side validation, XSS sanitization, Winston logging, Sentry, and Vitest integration tests.'
         ],
     },
     {
@@ -268,4 +311,4 @@ export const skillBars = [
     { name: 'RESTful APIs & Firebase', level: 88 },
     { name: 'Material UI & Responsive CSS', level: 90 },
     { name: 'Keycloak & Auth Security (JWT)', level: 85 },
-];
+];
